@@ -51,11 +51,11 @@
 
 **Domestic mirrors (in sync)**:
 
-- Gitee: <https://gitee.com/tintin1986/dsh-agentpilot-computer-use>
+- Gitee: <https://gitee.com/bjtintin1986/dsh-agentpilot-computer-use>
 - GitCode: <https://gitcode.com/tintin1986/dsh-agentpilot-computer-use>
 - CNB: <https://cnb.cool/tintin1986/dsh-agentpilot-computer-use>
 
-**Domestic update feed (preferred)**: <https://gitee.com/tintin1986/dsh-agentpilot-computer-use/raw/main/dsh-latest.json>
+**Domestic update feed (preferred)**: <https://gitee.com/bjtintin1986/dsh-agentpilot-computer-use/raw/main/dsh-latest.json>
 
 | File | Description |
 |---|---|

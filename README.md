@@ -51,11 +51,11 @@
 
 **国内镜像（同步）**：
 
-- Gitee：<https://gitee.com/tintin1986/dsh-agentpilot-computer-use>
+- Gitee：<https://gitee.com/bjtintin1986/dsh-agentpilot-computer-use>
 - GitCode：<https://gitcode.com/tintin1986/dsh-agentpilot-computer-use>
 - CNB：<https://cnb.cool/tintin1986/dsh-agentpilot-computer-use>
 
-**国内更新线路（优先）**：<https://gitee.com/tintin1986/dsh-agentpilot-computer-use/raw/main/dsh-latest.json>
+**国内更新线路（优先）**：<https://gitee.com/bjtintin1986/dsh-agentpilot-computer-use/raw/main/dsh-latest.json>
 
 | 文件 | 说明 |
 |---|---|
