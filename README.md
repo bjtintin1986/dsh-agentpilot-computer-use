@@ -95,6 +95,14 @@ https://capy.ai/settings/mcp?github=https://github.com/bjtintin1986/dsh-agentpil
 - **接管浮层与 Esc 停止（所有客户端）**：执行可见的电脑操作时，屏幕顶部出现「Arya is controlling your computer · Esc Stop」胶囊，右上角进度面板列出每一步动作，并框出被驱动的窗口；浮层不抢焦点、不接收鼠标，按 Esc 立即中止。
 - **一份插件，全客户端可用**：DSH 宿主（`index.js`）、Agent Plugins 1.1.0 清单（`plugin.json` + `mcp.json`）、Claude Code / Codex / Cursor / Grok 清单、Gemini CLI 扩展和通用 MCP 入口 `bin/arya-mcp.mjs`。
 
+### 快速开始（任何 MCP 客户端）
+
+```bash
+npx -y agentpilot-computer-use config   # 输出带绝对路径的 mcpServers JSON
+```
+
+或者把 `node bin/arya-mcp.mjs config` 的输出直接粘贴到客户端的 MCP 配置里。
+
 ### 支持平台
 
 | 平台 | 接入方式 / 配置文件 | 说明 |
