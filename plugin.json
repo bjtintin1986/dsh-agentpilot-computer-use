@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "agentpilot-computer-use",
+  "version": "3.5.0",
+  "description": "Drive Windows desktop apps and web pages through Vercel's agent-desktop and agent-browser MCP servers, with a password vault, secure sign-in card, live view and approval prompts.",
+  "author": {
+    "name": "西装暴徒"
+  },
+  "homepage": "https://github.com/KonnectSuite/dsh-arya-computer-use#readme",
+  "repository": "https://github.com/KonnectSuite/dsh-arya-computer-use",
+  "license": "GPL-3.0-or-later OR Apache-2.0 OR MIT",
+  "keywords": [
+    "computer-use",
+    "desktop",
+    "accessibility",
+    "uia",
+    "browser",
+    "mcp",
+    "agent-desktop",
+    "agent-browser",
+    "windows"
+  ],
+  "extensions": {
+    "ai.capy": {
+      "displayName": "AgentPilot（启渊天工）",
+      "icon": "./icon.svg"
+    }
+  }
+}

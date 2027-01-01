@@ -1,0 +1,503 @@
+{
+  "format": 1,
+  "title": "AryaCode",
+  "description": "Plugins from AryaCode.",
+  "plugins": [
+    {
+      "name": "@aryacode/dsh-plugin-arya-computer-use",
+      "title": "Arya Computer Use",
+      "description": "Drives Windows apps through accessibility controls with a takeover overlay that frames the driven window, shows a ghost cursor where Arya acts, and stops on Esc. Includes a browser lane (agent-browser) with sign-in profiles and attach-to-my-Chrome.",
+      "author": "AryaCode",
+      "homepage": "https://github.com/KonnectSuite/dsh-arya-computer-use#readme",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/KonnectSuite/dsh-arya-computer-use"
+      },
+      "metadata": {
+        "keywords": [
+          "computer-use",
+          "accessibility",
+          "uia",
+          "browser",
+          "windows"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1794068415,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.1",
+          "publishTimestamp": 1794069209,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.2",
+          "publishTimestamp": 1794070073,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "6513e172aeec0271c5c490b98c2359e3247292d8"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.3",
+          "publishTimestamp": 1794119683,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "91e0e3198f1b37e04a02102dae7b986fa3f04f50"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.4",
+          "publishTimestamp": 1794194784,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "888bc3da969bf9816271c0524acb87c40901d8af"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.5",
+          "publishTimestamp": 1794252306,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "73112c56efbbac7b1045fa68f5c565a4177e2edb"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.6",
+          "publishTimestamp": 1794426482,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "88ba88d3ee70480673753294418b57629224daee"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.7",
+          "publishTimestamp": 1794687636,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "57b84d1530dcc5c1b738b4f1a0e63b0b89c61fdf"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.8",
+          "publishTimestamp": 1794688103,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "6bf02b42d1e56bcbc2e712b9e34cd416801645f8"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.9",
+          "publishTimestamp": 1794688665,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "43276c20045193d9bf1a68d65cdc6cd846b23a17"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.10",
+          "publishTimestamp": 1794952771,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "53e1d5034431439d3cc79b4fef933d2337606186"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.11",
+          "publishTimestamp": 1794959832,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "7b719c69a5f05843d56193d2baf3c2d01fe278fb"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.12",
+          "publishTimestamp": 1795129246,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "5d059117a3e93e2593409a61a7bc31d4d994c2ac"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.13",
+          "publishTimestamp": 1795243112,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.14",
+          "publishTimestamp": 1795284024,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "dd882aca4f1bd5f5624e49be3d9baedebf21677b"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.15",
+          "publishTimestamp": 1795473998,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "4017acef6170dd6a707fffeea9aba01595180924"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.16",
+          "publishTimestamp": 1795835611,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "95ed035f7193a63c14de234a33229120faea7f81"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.17",
+          "publishTimestamp": 1795934743,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "35075143562fd8a9ccc50c242f4bc7929700e9a6"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.18",
+          "publishTimestamp": 1796218576,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "eb6d5bade80b213101120ef720eb897554eaed2a"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.19",
+          "publishTimestamp": 1796225923,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "0ccf17b2709ce7fe839758d8b9df52e608919144"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.20",
+          "publishTimestamp": 1796226747,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "e59bd6cae1ccb0e6f692d85f6f535ad60b3d3700"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "1.0.21",
+          "publishTimestamp": 1797439234,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "40cb92d007bb352e7656a5b939769cdc8f851b0c"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "2.0.0",
+          "publishTimestamp": 1797466643,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "8d2e1a725252fe56f14d7e02937433891ca055a3"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "2.1.0",
+          "publishTimestamp": 1797477225,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "1471fff5b09c152a8a7ed0c0701f9caf61e792e9"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "2.2.0",
+          "publishTimestamp": 1797530584,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "ecf23d464d77ef67483766b25c0fdbc31a537d3a"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "2.3.0",
+          "publishTimestamp": 1797552570,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "ed56c13dc2514d9b542d6f6d991c7dafb1b60916"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "2.3.1",
+          "publishTimestamp": 1797555697,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "15bcb490365e1a4c99a14238c4c9fbe75fad0081"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "2.4.0",
+          "publishTimestamp": 1797583679,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "9e66bdb2f39296c12cecbdcf257985cd0bd8dca8"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "2.4.1",
+          "publishTimestamp": 1797596375,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "b01bb573538a8609595ab1ef676be19f7ecbd851"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "2.4.2",
+          "publishTimestamp": 1797600927,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "d7ea7f47a6feb3ed6b4f26d87b4606e641276bc2"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "2.4.3",
+          "publishTimestamp": 1797616673,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "4630dc28c00d91ecbb1fca9c73af91b5c0ffbcee"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "3.0.0",
+          "publishTimestamp": 1797670502,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "acd44423654cb1345b3df5f3d8564ac49caaa6c1"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "3.0.1",
+          "publishTimestamp": 1797702532,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "0399f58fe665c01d636fc1403172d4eb3c2b62d6"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "3.1.0",
+          "publishTimestamp": 1797780923,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "87b2e4b08ab67622b8d520ad7df79ab10a2a0f44"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "3.1.1",
+          "publishTimestamp": 1797794715,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "923450341dda3f19db75a83182e71b5b06058d6d"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "3.1.2",
+          "publishTimestamp": 1797810148,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "207ab2f93387c5b35c96860af62c0d8e97fb0190"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "3.2.2",
+          "publishTimestamp": 1797885307,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "1fa07c79be13f216517d31670953934173716d34"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "3.2.3",
+          "publishTimestamp": 1797908364,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "05f1d9e155dc02b69c9f53588bca60239a6d57b0"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "3.3.0",
+          "publishTimestamp": 1798039848,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "4ddae087606a03947b384a89c61697d840764b5e"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        },
+        {
+          "version": "3.4.0",
+          "publishTimestamp": 1798698956,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KonnectSuite/dsh-arya-computer-use.git",
+            "commit": "16257e38ec8b070571df7347fe538783fb0e39f2"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+          }
+        }
+      ]
+    }
+  ]
+}

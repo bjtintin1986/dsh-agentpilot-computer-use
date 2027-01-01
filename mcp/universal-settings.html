@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>启渊天工 — 设置</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f9; --card:#fff; --line:#e3e6ea; --text:#15181d; --muted:#66707d; --accent:#2f6fed; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#101216; --card:#181b21; --line:#2a2f38; --text:#e8ebf0; --muted:#98a2b0; --accent:#7aa2ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom:1px solid var(--line); background:var(--card); }
+  header h1 { font-size:15px; margin:0; font-weight:650; }
+  header a { color:var(--accent); text-decoration:none; font-size:13px; }
+  main { max-width:960px; margin:0 auto; padding:16px 20px 32px; display:grid; gap:12px; }
+  textarea { width:100%; min-height:62vh; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font:12px/1.55 ui-monospace,Consolas,monospace; }
+  .row { display:flex; align-items:center; gap:12px; }
+  button { padding:8px 16px; border-radius:8px; border:0; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .msg { color:var(--muted); font-size:13px; }
+  .msg.err { color:#c0392b; }
+  .note { color:var(--muted); font-size:13px; }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>启渊天工 · 设置（所有 MCP 客户端通用）</h1>
+  <a href="/plugins/arya/universal/">← 返回控制台</a>
+</header>
+<main>
+  <p class="note">这些设置保存在本机 <code>settings.json</code>，和 DSH 设置页是同一份文件。保存后重新连接 MCP 通道（或重启客户端）即可生效；像素工具开关下一次调用即生效。</p>
+  <textarea id="ta" spellcheck="false"></textarea>
+  <div class="row">
+    <button id="save">保存设置</button>
+    <span class="msg" id="msg"></span>
+  </div>
+</main>
+<script>
+(function () {
+  var ta = document.getElementById('ta'), msg = document.getElementById('msg'), save = document.getElementById('save');
+  function load() {
+    fetch('/plugins/arya/universal/settings.json', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok) ta.value = JSON.stringify(j.settings, null, 2); })
+      .catch(function () { msg.textContent = '读取失败'; msg.className = 'msg err'; });
+  }
+  save.addEventListener('click', function () {
+    var value;
+    try { value = JSON.parse(ta.value); } catch (e) { msg.textContent = '不是合法 JSON：' + e.message; msg.className = 'msg err'; return; }
+    save.disabled = true;
+    fetch('/plugins/arya/universal/settings.json', {
+      method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(value)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      save.disabled = false;
+      if (j && j.ok) {
+        ta.value = JSON.stringify(j.settings, null, 2);
+        msg.textContent = '已保存 · ' + new Date().toLocaleTimeString(); msg.className = 'msg';
+      } else {
+        msg.textContent = '保存失败：' + (j && (j.message || j.error) || 'unknown'); msg.className = 'msg err';
+      }
+    }).catch(function () { save.disabled = false; msg.textContent = '保存失败'; msg.className = 'msg err'; });
+  });
+  load();
+})();
+</script>
+</body>
+</html>

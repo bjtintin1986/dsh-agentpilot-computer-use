@@ -1,0 +1,152 @@
+{
+  "name": "agentpilot-computer-use",
+  "version": "3.5.0",
+  "description": "AgentPilot Computer Use (启渊天工): agent-driven desktop and browser automation through Vercel's agent-desktop and agent-browser MCP servers behind a thin policy relay — for DSH/AryaCode and every MCP client (Capy, Claude Code, Codex, Cursor, Grok, Gemini CLI) — with password vault, secure sign-in card, live view, approval prompts and takeover overlay",
+  "license": "GPL-3.0-or-later OR Apache-2.0 OR MIT",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify:package": "node scripts/verify-package.mjs",
+    "verify:index": "node scripts/verify-market-index.mjs",
+    "release": "node scripts/release-git.mjs",
+    "config:print": "node bin/arya-mcp.mjs config"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./mcp/policy-relay.mjs": "./mcp/policy-relay.mjs",
+    "./mcp/settings.mjs": "./mcp/settings.mjs",
+    "./mcp/takeover.mjs": "./mcp/takeover.mjs",
+    "./mcp/activity.mjs": "./mcp/activity.mjs",
+    "./mcp/downloads.mjs": "./mcp/downloads.mjs",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./mcp/live-hub.mjs": "./mcp/live-hub.mjs"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "mcp/policy-relay.mjs",
+    "mcp/settings.mjs",
+    "mcp/takeover.mjs",
+    "mcp/activity.mjs",
+    "mcp/vault.mjs",
+    "mcp/vault-relay.mjs",
+    "mcp/vault-http.mjs",
+    "mcp/login-guide.mjs",
+    "mcp/login-inventory.mjs",
+    "mcp/vault-proposals.mjs",
+    "mcp/secure-login.mjs",
+    "mcp/secure-card.html",
+    "mcp/browser-data.mjs",
+    "mcp/downloads.mjs",
+    "mcp/lane-backoff.mjs",
+    "scripts/dpapi.ps1",
+    "scripts/windows-takeover.ps1",
+    "scripts/windows-takeover.cs",
+    "scripts/hide-consoles.ps1",
+    "locale/en.json",
+    "icon.svg",
+    "LICENSE",
+    "NOTICE.md",
+    "docs/PLAN.md",
+    "docs/preview.png",
+    "docs/vault.md",
+    "docs/vault",
+    "docs/share-login.md",
+    "docs/3.0.0.md",
+    "docs/3.0.1.md",
+    "mcp/live-hub.mjs",
+    "mcp/live-panel.html",
+    "docs/3.1.0.md",
+    "docs/3.2.0.md",
+    "docs/3.2.1.md",
+    "docs/3.2.3.md",
+    "docs/3.3.0.md",
+    "docs/3.4.0.md",
+    "bin/arya-mcp.mjs",
+    "mcp/universal-host.mjs",
+    "mcp/universal-console.html",
+    "mcp/universal-settings.html",
+    "plugin.json",
+    "mcp.json",
+    ".mcp.json",
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    ".cursor-plugin/plugin.json",
+    ".grok-plugin/plugin.json",
+    "gemini-extension.json",
+    "GEMINI.md",
+    "skills/arya-desktop/SKILL.md",
+    "docs/clients.md",
+    "mcp/universal-overlay.mjs",
+    "LICENSE-GPL-3.0",
+    "LICENSE-APACHE-2.0",
+    "LICENSE-MIT",
+    "README.md",
+    "CHANGELOG.md",
+    "README.en.md"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0",
+    "agent-browser": "0.45.1",
+    "agent-desktop": "1.4.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-mcp-client": ">=0.1.0-rc.2 || >=0.2.0-rc.2"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-mcp-client": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "engines": {
+      "dsh": ">=0.2.1-rc.3 <0.4.0 || ^0.3.0-rc.2"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bjtintin1986/dsh-agentpilot-computer-use.git"
+  },
+  "homepage": "https://github.com/bjtintin1986/dsh-agentpilot-computer-use#readme",
+  "bugs": {
+    "url": "https://github.com/bjtintin1986/dsh-agentpilot-computer-use/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness-plugin",
+    "mcp",
+    "computer-use",
+    "agent-desktop",
+    "agent-browser",
+    "capy",
+    "claude-code",
+    "codex",
+    "cursor",
+    "windows",
+    "accessibility",
+    "uia"
+  ],
+  "author": "西装暴徒",
+  "publishConfig": {
+    "access": "public"
+  }
+}

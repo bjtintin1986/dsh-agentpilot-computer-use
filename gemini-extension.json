@@ -1,0 +1,23 @@
+{
+  "name": "agentpilot-computer-use",
+  "version": "3.5.0",
+  "description": "Drive Windows desktop apps and web pages through Vercel's agent-desktop and agent-browser MCP servers, with a password vault, secure sign-in card, live view and approval prompts.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "arya-desktop": {
+      "command": "node",
+      "args": [
+        "${extensionPath}/bin/arya-mcp.mjs",
+        "desktop"
+      ]
+    },
+    "arya-browser": {
+      "command": "node",
+      "args": [
+        "${extensionPath}/bin/arya-mcp.mjs",
+        "browser"
+      ]
+    }
+  },
+  "displayName": "启渊天工"
+}

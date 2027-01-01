@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
+  "mcpServers": {
+    "arya-desktop": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/bin/arya-mcp.mjs",
+        "desktop"
+      ]
+    },
+    "arya-browser": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/bin/arya-mcp.mjs",
+        "browser"
+      ]
+    }
+  }
+}

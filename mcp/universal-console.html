@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>启渊天工 — 本机控制台</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f9; --card:#fff; --line:#e3e6ea; --text:#15181d; --muted:#66707d; --accent:#2f6fed; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#101216; --card:#181b21; --line:#2a2f38; --text:#e8ebf0; --muted:#98a2b0; --accent:#7aa2ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; border-bottom:1px solid var(--line); background:var(--card); }
+  header h1 { font-size:15px; margin:0; font-weight:650; }
+  header .meta { color:var(--muted); font-size:12px; }
+  header a { color:var(--accent); text-decoration:none; font-size:13px; }
+  main { padding:16px 20px 28px; display:grid; gap:16px; max-width:1100px; margin:0 auto; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  section > h2 { font-size:13px; font-weight:650; margin:0; padding:10px 14px; border-bottom:1px solid var(--line); color:var(--muted); }
+  iframe { display:block; width:100%; border:0; background:transparent; }
+  #live-frame { min-height:420px; }
+  #secure-frame { min-height:560px; }
+  #secure-wrap { display:none; }
+  #secure-wrap.show { display:block; }
+  .hint { padding:18px 16px; color:var(--muted); }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>启渊天工 · 本机控制台</h1>
+    <div class="meta" id="meta">正在连接…</div>
+  </div>
+  <div><a href="/plugins/arya/universal/settings">设置</a></div>
+</header>
+<main>
+  <section id="secure-wrap">
+    <h2>安全密码卡（需要你输入密码）</h2>
+    <iframe id="secure-frame" title="Secure password entry" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+  </section>
+  <section>
+    <h2>浏览器实时画面 · 需要你帮助 / 确认时会出现在这里</h2>
+    <iframe id="live-frame" title="Arya live view" allow="clipboard-read; clipboard-write"></iframe>
+  </section>
+  <section>
+    <h2>说明</h2>
+    <div class="hint">
+      这是 <code>arya-computer-use</code> 在非 DSH 客户端（Capy、Claude Code、Codex、Cursor 等）里的本机辅助页面：
+      浏览器实时画面、需要你接管或批准时的问题、以及安全密码卡都在这里。这个地址只监听本机回环地址，关闭 MCP 进程后即失效。
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var secureToken = '', liveToken = '', pendingId = '';
+  var secureWrap = document.getElementById('secure-wrap');
+  var secureFrame = document.getElementById('secure-frame');
+  var liveFrame = document.getElementById('live-frame');
+  var meta = document.getElementById('meta');
+
+  function boot() {
+    fetch('/plugins/arya/universal/capability', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error('capability');
+        secureToken = j.token || '';
+        liveToken = j.liveToken || '';
+        meta.textContent = 'v' + (j.version || '?') + ' · 端口 ' + j.port + ' · 运行中';
+        liveFrame.src = '/plugins/arya/live/panel?token=' + encodeURIComponent(liveToken);
+        setInterval(pollSecure, 600);
+        pollSecure();
+      })
+      .catch(function () { meta.textContent = '无法连接到本机宿主'; });
+  }
+
+  function pollSecure() {
+    if (!secureToken) return;
+    fetch('/plugins/arya/secure/state', { headers: { 'x-aryasecure-token': secureToken }, credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var pending = j && j.ok ? j.pending : null;
+        if (!pending) {
+          pendingId = '';
+          secureWrap.classList.remove('show');
+          secureFrame.src = 'about:blank';
+          return;
+        }
+        if (pending.id !== pendingId) {
+          pendingId = pending.id;
+          secureWrap.classList.add('show');
+          secureFrame.src = '/plugins/arya/secure/card?r=' + encodeURIComponent(pending.id);
+        }
+      })
+      .catch(function () {});
+  }
+
+  window.addEventListener('message', function (e) {
+    if (!e || !e.data || e.source !== secureFrame.contentWindow) return;
+    if (e.data.type !== 'arya-secure-hello') return;
+    if (!pendingId) return;
+    fetch('/plugins/arya/secure/state', { headers: { 'x-aryasecure-token': secureToken }, credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var pending = j && j.ok ? j.pending : null;
+        if (!pending || pending.id !== pendingId) return;
+        try {
+          secureFrame.contentWindow.postMessage({
+            type: 'arya-secure-init', id: String(pending.id), cardToken: String(pending.cardToken || ''), token: String(secureToken)
+          }, window.location.origin);
+        } catch (err) { /* frame gone */ }
+      })
+      .catch(function () {});
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>
