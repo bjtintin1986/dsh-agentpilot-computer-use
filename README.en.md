@@ -95,6 +95,14 @@ https://capy.ai/settings/mcp?github=https://github.com/bjtintin1986/dsh-agentpil
 - **Takeover overlay and Esc stop (every client)**: during visible computer work a "Arya is controlling your computer · Esc Stop" banner appears at the top, a progress panel lists each step, and the driven window is framed. The overlay never takes focus or the mouse; Esc stops at once.
 - **One plugin for every client**: DSH host (`index.js`), Agent Plugins 1.1.0 manifest (`plugin.json` + `mcp.json`), Claude Code / Codex / Cursor / Grok manifests, a Gemini CLI extension and the universal MCP entry `bin/arya-mcp.mjs`.
 
+### Quick start (any MCP client)
+
+```bash
+npx -y agentpilot-computer-use config   # prints an mcpServers JSON with absolute paths
+```
+
+Or paste the output of `node bin/arya-mcp.mjs config` into your client's MCP config.
+
 ### Supported platforms
 
 | Platform | How to connect / config file | Notes |
