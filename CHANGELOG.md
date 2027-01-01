@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Docs: explicit supported-platform matrix for DSH / AryaCode, Capy, Claude Code, Codex, Cursor, Grok, Gemini CLI, OpenCode, WorkBuddy, ZCode, Qoder CN, Loomy, 商汤小浣熊, 计算服务 (SCNet), TeleAgent and generic stdio MCP clients.
+- Packaging: `bin` entries (`agentpilot-computer-use`, `arya-mcp`) and `smithery.yaml` for directory discovery and `npx` usage.
+
 ## 3.5.0 — every client, Capy first
 
 **What changed for the person.**
