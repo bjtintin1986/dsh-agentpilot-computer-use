@@ -92,6 +92,25 @@ https://capy.ai/settings/mcp?github=https://github.com/bjtintin1986/dsh-agentpil
 - **Takeover overlay and Esc stop (every client)**: during visible computer work a "Arya is controlling your computer · Esc Stop" banner appears at the top, a progress panel lists each step, and the driven window is framed. The overlay never takes focus or the mouse; Esc stops at once.
 - **One plugin for every client**: DSH host (`index.js`), Agent Plugins 1.1.0 manifest (`plugin.json` + `mcp.json`), Claude Code / Codex / Cursor / Grok manifests, a Gemini CLI extension and the universal MCP entry `bin/arya-mcp.mjs`.
 
+### Supported platforms
+
+| Platform | How to connect / config file | Notes |
+|---|---|---|
+| DSH / AryaCode | Install the tgz native plugin | Full feature set (settings page, cards, overlay, drive lock) |
+| Capy | Agent Plugins 1.1.0 (`plugin.json` + `mcp.json`) | Verified |
+| Claude Code | `.claude-plugin/` + `.mcp.json` | Load the plugin folder directly |
+| Codex / Cursor / Grok | Respective plugin manifest, or `mcpServers` JSON | Plugin folder or manual config |
+| Gemini CLI | `gemini-extension.json` | `gemini extensions install` |
+| OpenCode | `mcp.servers` in `~/.config/opencode/opencode.json` | Verified |
+| WorkBuddy | `~/.workbuddy/mcp.json` (`mcpServers`) | Verified |
+| ZCode | `mcp.servers` in `~/.zcode/cli/config.json` | Config loaded; both servers shown enabled |
+| Qoder CN | `~/.qoder-cn/mcp.json` (IDE) / `~/.qoder-cn/settings.json` (CLI) | Verified |
+| Loomy | `~/.pi/agent/mcp.json` (`mcpServers`) | Verified |
+| SenseTime RaccoonOffice (商汤小浣熊) | `~/.box-agent/config/mcp.json` (`mcpServers`) | Config path confirmed; enable extension permissions in the app to load tools |
+| SCNet Client (计算服务) | `%APPDATA%\scnet-client\agent\mcp.json` + `~/.pi/agent/mcp.json` | Config written; verify inside an app session |
+| TeleAgent | Import `mcpServers` JSON via the "Custom Connector" UI | No local config file |
+| Other stdio MCP clients | JSON from `node bin/arya-mcp.mjs config` | Paste into the client's MCP config |
+
 ### Typical uses
 
 | Scenario | How it is used |

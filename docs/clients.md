@@ -102,6 +102,55 @@ gemini extensions install <插件目录>
 
 VS Code 的 `mcp.json` 用 `"servers"` 而不是 `"mcpServers"`，命令和参数相同。
 
+## ZCode
+
+- 用户级配置：`~/.zcode/cli/config.json`，MCP 服务器放在 `mcp.servers` 下：
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "arya-desktop": { "command": "node", "args": ["<插件目录>/bin/arya-mcp.mjs", "desktop"] },
+      "arya-browser": { "command": "node", "args": ["<插件目录>/bin/arya-mcp.mjs", "browser"] }
+    }
+  }
+}
+```
+
+- CLI 自带的 `/mcp list|status|connect|disconnect` 可以查看连接状态。
+
+## WorkBuddy
+
+- 用户级配置：`~/.workbuddy/mcp.json`，标准 `mcpServers` 格式（与 Claude 相同）。
+- 也可以在 WorkBuddy 的 MCP 设置里用 JSON 粘贴导入。
+
+## Loomy
+
+- 用户级配置：`~/.pi/agent/mcp.json`（Loomy 内置 pi agent 的 `agentDir`），标准 `mcpServers` 格式。
+- 自检可以用 Loomy 自带的 pi CLI：`mcp list --json`。
+
+## Qoder CN
+
+- IDE：`~/.qoder-cn/mcp.json`，标准 `mcpServers` 格式。
+- Qoder CLI：`~/.qoder-cn/settings.json` 的 `mcpServers` 字段。
+- 修改后重启 Qoder，MCP 服务器在启动时拉起。
+
+## 商汤小浣熊（RaccoonOffice / box-agent）
+
+- 用户级配置：`~/.box-agent/config/mcp.json`，字段为 `mcpServers`。
+- 该文件由 box-agent 运行时读取；写入后重启小浣熊生效。
+
+## 计算服务（SCNet 客户端）
+
+- 运行时配置目录：`%APPDATA%\scnet-client\agent\mcp.json`（标准 `mcpServers`）。
+- 内置 pi 运行时默认也读取 `~/.pi/agent/mcp.json`；两处都写可以覆盖两种入口。
+- 使用 pi 的 `mcp list --json` 可以自检。
+
+## TeleAgent
+
+- TeleAgent 不读取本地 MCP 配置文件，需要在「自定义连接器」界面粘贴 `mcpServers` JSON（内容就是 `node bin/arya-mcp.mjs config` 的输出）。
+- 导入后由 TeleAgent 账号侧保存并连接。
+
 ## 自检
 
 ```bash

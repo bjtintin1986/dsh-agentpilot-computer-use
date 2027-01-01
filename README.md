@@ -92,6 +92,25 @@ https://capy.ai/settings/mcp?github=https://github.com/bjtintin1986/dsh-agentpil
 - **接管浮层与 Esc 停止（所有客户端）**：执行可见的电脑操作时，屏幕顶部出现「Arya is controlling your computer · Esc Stop」胶囊，右上角进度面板列出每一步动作，并框出被驱动的窗口；浮层不抢焦点、不接收鼠标，按 Esc 立即中止。
 - **一份插件，全客户端可用**：DSH 宿主（`index.js`）、Agent Plugins 1.1.0 清单（`plugin.json` + `mcp.json`）、Claude Code / Codex / Cursor / Grok 清单、Gemini CLI 扩展和通用 MCP 入口 `bin/arya-mcp.mjs`。
 
+### 支持平台
+
+| 平台 | 接入方式 / 配置文件 | 说明 |
+|---|---|---|
+| DSH / AryaCode | 安装 tgz 原生插件 | 完整功能（设置页、卡片、浮层、驱动锁） |
+| Capy | Agent Plugins 1.1.0（`plugin.json` + `mcp.json`） | 已实测通过 |
+| Claude Code | `.claude-plugin/` + `.mcp.json` | 插件目录直接加载 |
+| Codex / Cursor / Grok | 各自插件清单，或 `mcpServers` JSON | 插件目录或手动配置 |
+| Gemini CLI | `gemini-extension.json` | `gemini extensions install` |
+| OpenCode | `mcp.servers`（`~/.config/opencode/opencode.json`） | 已实测通过 |
+| WorkBuddy | `~/.workbuddy/mcp.json`（`mcpServers`） | 已实测通过 |
+| ZCode | `~/.zcode/cli/config.json` 的 `mcp.servers` | 配置已加载并显示两个服务器 |
+| Qoder CN | `~/.qoder-cn/mcp.json`（IDE）/ `~/.qoder-cn/settings.json`（CLI） | 已实测通过 |
+| Loomy | `~/.pi/agent/mcp.json`（`mcpServers`） | 已实测通过 |
+| 商汤小浣熊（RaccoonOffice） | `~/.box-agent/config/mcp.json`（`mcpServers`） | 配置文件位置已确认，工具加载需在应用内启用扩展权限后确认 |
+| 计算服务（SCNet） | `%APPDATA%\scnet-client\agent\mcp.json` + `~/.pi/agent/mcp.json` | 配置已写入，待应用会话内确认 |
+| TeleAgent | 界面「自定义连接器」导入 `mcpServers` JSON | 不读取本地配置文件 |
+| 其他支持 stdio MCP 的客户端 | `node bin/arya-mcp.mjs config` 输出的 JSON | 直接粘贴到客户端的 MCP 配置 |
+
 ### 适用场景
 
 | 场景 | 使用方式 |
