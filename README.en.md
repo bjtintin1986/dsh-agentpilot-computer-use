@@ -6,6 +6,9 @@
 [![Capy](https://img.shields.io/badge/Capy-Agent%20Plugins%201.1.0-2f6fed.svg)](https://capy.ai)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](package.json)
 [![Platform](https://img.shields.io/badge/platform-Windows-lightgrey.svg)](#)
+[![MCP](https://img.shields.io/badge/MCP-stdio-blue.svg)](#)
+[![Clients](https://img.shields.io/badge/clients-WorkBuddy%20%7C%20ZCode%20%7C%20Qoder%20%7C%20Loomy%20%7C%20OpenCode-2f6fed.svg)](#supported-platforms)
+[![Stars](https://img.shields.io/github/stars/bjtintin1986/dsh-agentpilot-computer-use?style=social)](https://github.com/bjtintin1986/dsh-agentpilot-computer-use/stargazers)
 
 [简体中文](README.md) | English
 
