@@ -148,5 +148,9 @@
   "author": "西装暴徒",
   "publishConfig": {
     "access": "public"
+  },
+  "bin": {
+    "agentpilot-computer-use": "bin/arya-mcp.mjs",
+    "arya-mcp": "bin/arya-mcp.mjs"
   }
 }
